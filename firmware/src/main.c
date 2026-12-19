@@ -257,6 +257,9 @@ static void fm1_main(void)
         felucca_dbg.page = ui.page;
         felucca_dbg.home = ui.home;
         felucca_dbg.stage = 1;
+#if FELUCCA_OTA
+        pocket_service();                             /* felucca-pad: find the Pocket, send its lights (pocket.c) */
+#endif
         ui_input();
         settings_poll();                              /* queued settings save: only while stopped */
         autosave_poll();                              /* (1.2) the music, stopped and idle: project.c */

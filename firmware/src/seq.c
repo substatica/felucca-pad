@@ -1277,6 +1277,9 @@ static int32_t midi_slot(uint32_t ch)      /* the track channel ch plays, -1 non
 {
     int32_t b = midi_base(), omni = -1;
     uint32_t i;
+    if (pk_play)                           /* felucca-pad: a Pocket pad's note (pocket_pads.c) goes to the selected
+                                            * track, whatever the MIDI channel settings (G_ROUTE) say */
+        return (int32_t)song.sel;
     if (b != -2)
         return b >= 0 && ch - (uint32_t)b < NPART ? (int32_t)(ch - (uint32_t)b) : -1;
     for (i = 0; i < NPART; i++) {
@@ -1296,6 +1299,7 @@ static track_t *midi_track(uint32_t ch)
 }
 
 #include "midi_control.c"
+#include "pocket_pads.c"                   /* felucca-pad: the Pocket's pads, in the audio ISR */
 #include "midi_clock.c"
 
 /* the count-in: its first beat now (accented) */
@@ -1417,6 +1421,7 @@ static void events_block(uint32_t n)
         memset(midi_ch, 0, sizeof midi_ch);
         memset(midi_owners, 0, sizeof midi_owners);
         memset(mchord, 0, sizeof mchord);
+        pk_on = 0;                                    /* felucca-pad: the pads' notes were all let go here too */
         midi_hint = 0;
         for (i = 0; i < NTRK; i++) {
             trk[i].rh_n = trk[i].rskip_n = 0;
@@ -1450,6 +1455,7 @@ static void events_block(uint32_t n)
     keyboard_block();
     if (kt_seq != kt_done)
         kt_block();
+    pocket_block();                                   /* felucca-pad: the Pocket unplugged: its notes end */
     while (mi_r != mi_w) {                            /* USB-MIDI (and TRS) in */
         uint32_t at = mi_r % MQ, pkt = midi_in_q[at], status = (pkt >> 8) & 0xFFu;
         uint32_t st = status & 0xF0u, ch = status & 0x0Fu;
@@ -1463,7 +1469,8 @@ static void events_block(uint32_t n)
                 else
                     midi_clock_transport(status, ms);
             }
-        } else
+        } else if (source != 1u || !pocket_event(st, ch, d1, d2))   /* felucca-pad: USB MIDI goes to the Pocket's
+                                                                        * pads first; what is not theirs, as before */
             midi_event(st, ch, d1, d2);
     }
     if (clock_mode) {

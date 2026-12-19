@@ -1,3 +1,24 @@
+# felucca-pad
+
+A fork of [Felucca](https://github.com/hugelton/Felucca) 1.8.5 by Leo Kuroshita, Hügelton Instruments, in which an M-VAVE SMC-PAD Pocket is the
+FM-1's pads. The Pocket needs the SMC-PAD Pocket FM firmware (it is the USB host) and a USB-C cable to the FM-1. GPL-3.0-only, as Felucca.
+It is not made or supported by the authors of Felucca. Everything else is Felucca's, and so is the rest of this page.
+
+- **The DRUM grid open** (SEQ > STEP or DETAIL on a DRUM track): a pad plays its drum and selects that drum's lane, as the
+  lane keys (black keys) do; the FM-1's white keys set the steps. The selected lane's pads are brighter.
+- **Everywhere** the pads play the selected track, with velocity and pressure (the track's aftertouch). On a DRUM track they are the kit,
+  with the notes set on the Pocket (as made: 36..51). On other tracks they are the notes of the track's scale (SCL) from its ROOT up, at C3 with
+  the octave at 0; the roots are brighter. Notes that sound, from the pads, the keys or the pattern, are white. Live recording (REC)
+  takes the pads as it takes the keys.
+- The Pocket's own preset menu is off while it is attached to the FM-1.
+
+The code is meant as an example for other FM-1 firmwares, and is commented throughout. Start with `firmware/src/pocket.c`:
+its head explains the protocol and lists every place it hooks into Felucca. Each hook is marked `felucca-pad` in the
+upstream files. `pocket_pads.c` is the audio-interrupt half, which plays the pads, and `pocket_in.c` is what the two
+halves share. The test is `tests/pocket_test.c`.
+
+---
+
 # Felucca
 
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)

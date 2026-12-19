@@ -906,6 +906,9 @@ static void ed_handle(const uint8_t *f, uint32_t n)   /* f: the bytes between F0
     ed_send();
 }
 
+#include "pocket.c"                                        /* felucca-pad: the Pocket's main-loop half; its SysEx
+                                                            * frames arrive here, with the editor's */
+
 /* Main loop: return 1 only for an observed, still-owned non-editor frame.
  * After an empty check the ISR may publish an editor request, so the caller must
  * not independently poll OTA then: it would consume that request as not its own. */
@@ -916,6 +919,10 @@ static int ed_service(void)
     ed_sync();                                             /* v2 pushes (while watched) */
     if (!ota_frame_get(&p, &n))
         return 0;
+    if (pocket_frame(p, n)) {                              /* felucca-pad: the Pocket's frame, taken and dropped */
+        ota_frame_done();
+        return 0;
+    }
     if (n < 4u || p[0] != ED_HDR0 || p[1] != ED_HDR1 || p[2] != ED_HDR2)
         return 1;                                         /* sx_ready holds this frame for OTA */
     ed_w.last_ms = fm1_ms;                                 /* any request keeps WATCH alive */

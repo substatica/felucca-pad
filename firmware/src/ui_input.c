@@ -1550,9 +1550,11 @@ static void ui_input(void)
     uint32_t pressed = fm1_input_edges(0), notes = fm1_input_note_edges(), now = fm1_ticks(), id, b, k;
     uint32_t home, rec, save;
     uint32_t oct;
-    uint32_t lay, combo = 0, lytap, lkeys, glo, kq = 0;
+    uint32_t lay, combo = 0, lytap, lkeys, glo, kq = 0, pad_lane = pk_lane;
     int32_t s, sel = 0, ks[4] = {0, 0, 0, 0};
     static uint32_t lock_ms;                            /* BPM LOCK: the last locked SELECT turn (fm1_ms | 1; 0 none) */
+    pk_lane = 0;                                        /* felucca-pad: the lane a Pocket pad picked, taken (a byte:
+                                                         * the audio ISR only sets it, so no lock) */
     midi_take();                                        /* (MIDI IN notes: lights, SCREEN WAKE, AUTO SELECT's) */
     midi_pc_poll();                                     /* MIDI Program Change (before fm6_poll: a bank voice) */
     fm6_poll();                                         /* FM6: PTCH turned -> its patch */
@@ -1823,6 +1825,9 @@ static void ui_input(void)
     if (song.grid == 3u) {
         song_keys(notes);
     } else if (song.grid) {
+        if (pad_lane && !lay && song.grid == 1u)    /* felucca-pad: a Pocket pad on the DRUM grid selects its drum's
+                                                     * lane, as a black key does; the white keys stay the steps */
+            ui.lane = (uint8_t)(pad_lane - 1u);
         grid_keys(notes);
     } else if (song.seq_mode && cur_page()->graph == GR_ROLL) {   /* STEP */
         if (seq_counting() || live_rec_sel() || !((song.rec >> song.sel) & 1u)) /* LIVE REC uses the playhead;
