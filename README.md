@@ -1,7 +1,7 @@
 # felucca-pad
 
 A fork of [Felucca](https://github.com/hugelton/Felucca) 1.8.5 by Leo Kuroshita, Hügelton Instruments, in which an M-VAVE SMC-PAD Pocket is the
-FM-1's pads. The Pocket needs the SMC-PAD Pocket FM firmware (it is the USB host) and a USB-C cable to the FM-1. GPL-3.0-only, as Felucca.
+FM-1's pads. The Pocket needs the Pocket Pad FM-1 firmware (it is the USB host) and a USB-C cable to the FM-1. GPL-3.0-only, as Felucca.
 It is not made or supported by the authors of Felucca. Everything else is Felucca's, and so is the rest of this page.
 
 - **The DRUM grid open** (SEQ > STEP or DETAIL on a DRUM track): a pad plays its drum and selects that drum's lane, as the

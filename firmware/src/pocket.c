@@ -3,9 +3,9 @@
  * felucca-pad: the SMC-PAD Pocket as the FM-1's pads. This file is the main loop's half.
  *
  * An example of an FM-1 firmware supporting the SMC-PAD Pocket (M-VAVE SMC-PAD Pocket or Donner Starrypad Mini)
- * running the SMC-PAD Pocket FM firmware. That firmware makes the Pocket a USB host, so the Pocket and the FM-1 are
+ * running the Pocket Pad FM-1 firmware. That firmware makes the Pocket a USB host, so the Pocket and the FM-1 are
  * joined by one USB cable: the Pocket is the host and the FM-1 its USB MIDI device. To the FM-1 it looks just like a
- * computer that sends notes. Its protocol is in SMC-PAD Pocket FM's docs/FM1.md.
+ * computer that sends notes. Its protocol is in Pocket Pad FM-1's docs/FM1.md.
  *
  * Without any of this, the Pocket's pads already send notes and aftertouch on their preset's channel. They play
  * whatever track that channel reaches. This code does more:
