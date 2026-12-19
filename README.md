@@ -12,8 +12,8 @@ It is not made or supported by the authors of Felucca. Everything else is Felucc
   takes the pads as it takes the keys.
 - The Pocket's own preset menu is off while it is attached to the FM-1.
 
-**Install.** Felucca's web installer below installs Felucca itself, not this fork. Download `felucca-pad-<version>.fwsc` from
-this repository's Releases and install it with `python3 tools/fm1_install.py felucca-pad-<version>.fwsc` (needs
+**Install.** Felucca's web installer below installs Felucca itself, not this fork. Download the `.fwsc` file (such as `felucca-1.8.5-pad1.fwsc`)
+from the [latest release](https://github.com/substatica/felucca-pad/releases/latest) and install it with `python3 tools/fm1_install.py felucca-1.8.5-pad1.fwsc` (needs
 `pip3 install mido python-rtmidi`), or build it yourself ([BUILDING.md](BUILDING.md)). Installing firmware is at your own
 risk; back up your projects and presets first. To go back, install Felucca or the official firmware as usual.
 
