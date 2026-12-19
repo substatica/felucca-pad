@@ -12,7 +12,8 @@ It is not made or supported by the authors of Felucca. Everything else is Felucc
   takes the pads as it takes the keys.
 - The Pocket's own preset menu is off while it is attached to the FM-1.
 
-**Install.** Felucca's web installer below installs Felucca itself, not this fork. Download the `.fwsc` file (such as `felucca-1.8.5-pad1.fwsc`)
+**Install:** the **[felucca-pad install page](https://substatica.github.io/felucca-pad/)**, in Chrome or Edge. Felucca's web installer
+below installs Felucca itself, not this fork. Or download the `.fwsc` file (such as `felucca-1.8.5-pad1.fwsc`)
 from the [latest release](https://github.com/substatica/felucca-pad/releases/latest) and install it with `python3 tools/fm1_install.py felucca-1.8.5-pad1.fwsc` (needs
 `pip3 install mido python-rtmidi`), or build it yourself ([BUILDING.md](BUILDING.md)). Installing firmware is at your own
 risk; back up your projects and presets first. To go back, install Felucca or the official firmware as usual.
@@ -21,6 +22,10 @@ The code is meant as an example for other FM-1 firmwares, and is commented throu
 its head explains the protocol and lists every place it hooks into Felucca. Each hook is marked `felucca-pad` in the
 upstream files. `pocket_pads.c` is the audio-interrupt half, which plays the pads, and `pocket_in.c` is what the two
 halves share. The test is `tests/pocket_test.c`.
+
+The install page is Felucca's, renamed (`web/index_pkg.html`, marked `felucca-pad`), on the `gh-pages` branch. After a release build
+(`tools/build.py --release X.Y.Z-padN`): `python3 web/make_site.py build/felucca-X.Y.Z-padN.fwsc X.Y.Z-padN <dir>`, then commit
+`<dir>` (with an empty `.nojekyll`) as the whole of `gh-pages`.
 
 ---
 
